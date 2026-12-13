@@ -3,133 +3,275 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>إنتي رخمة 😂❤️</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0;box-sizing:border-box}
+
 body{
+ font-family:'Cairo',sans-serif;
  min-height:100vh;
- display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#190d25,#47213e,#8d426b);
+ display:flex;
+ align-items:center;
+ justify-content:center;
  padding:20px;
- font-family:Cairo,sans-serif;
- background:linear-gradient(135deg,#ffe0e9,#f8c9dc,#e8d9f7);
- color:#653c55;
  overflow:hidden;
+ color:white;
 }
+
+body::before{
+ content:"";
+ position:fixed;
+ width:350px;height:350px;
+ background:#ff6da6;
+ filter:blur(130px);
+ opacity:.25;
+ top:-100px;right:-100px;
+}
+
+body::after{
+ content:"";
+ position:fixed;
+ width:350px;height:350px;
+ background:#a78bfa;
+ filter:blur(130px);
+ opacity:.25;
+ bottom:-100px;left:-100px;
+}
+
 .card{
- width:100%;max-width:440px;
- padding:38px 25px;
+ position:relative;
+ z-index:2;
+ width:100%;
+ max-width:450px;
+ padding:35px 25px;
  text-align:center;
- background:#ffffffdf;
- border:1px solid white;
- border-radius:28px;
- box-shadow:0 20px 60px #8b456a25;
- position:relative;z-index:2;
- animation:show .8s ease;
+ border:1px solid #ffffff35;
+ border-radius:30px;
+ background:#ffffff12;
+ backdrop-filter:blur(20px);
+ box-shadow:0 20px 70px #0005;
+ animation:appear 1s ease;
 }
-@keyframes show{
- from{opacity:0;transform:translateY(25px)}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(30px)}
  to{opacity:1;transform:translateY(0)}
 }
-.emoji{font-size:65px;margin-bottom:15px}
-h1{font-size:35px;color:#ce5689;margin-bottom:12px}
-p{font-size:16px;line-height:2.2}
+
+.top{
+ color:#ffc1dd;
+ letter-spacing:4px;
+ font-size:11px;
+ direction:ltr;
+ margin-bottom:25px;
+}
+
+.emoji{
+ font-size:65px;
+ margin-bottom:15px;
+ animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+ 50%{transform:translateY(-10px)}
+}
+
+h1{
+ font-size:32px;
+ color:#ffacd0;
+ margin-bottom:15px;
+}
+
+p{
+ font-size:15px;
+ line-height:2.3;
+ color:#f8e8f1;
+}
+
 button{
  font-family:inherit;
- border:0;border-radius:30px;
- padding:13px 25px;
- margin-top:23px;
- background:#d65e94;color:white;
- font-size:15px;cursor:pointer;
+ border:1px solid #ffffff50;
+ border-radius:30px;
+ padding:13px 27px;
+ margin-top:25px;
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ background:linear-gradient(135deg,#ed75aa,#a95dba);
+ cursor:pointer;
+ box-shadow:0 5px 25px #ed75aa40;
  transition:.3s;
 }
-button:hover{transform:scale(1.06);background:#b74779}
-#second,#third{display:none;animation:show .7s ease}
-.line{height:1px;background:#efd2df;margin:22px 0}
-.footer{margin-top:28px;font-size:12px;color:#b28ba2}
-.floating{
- position:fixed;bottom:-40px;
- animation:up 6s linear forwards;
- pointer-events:none;
+
+button:hover{
+ transform:scale(1.06);
+ box-shadow:0 8px 30px #ed75aa80;
 }
-@keyframes up{
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+
+.line{
+ height:1px;
+ background:linear-gradient(90deg,transparent,#ffb3d6,transparent);
+ margin:25px 0;
+}
+
+#second,#third{
+ display:none;
+ animation:appear .8s ease;
+}
+
+#third h2{
+ color:#ffacd0;
+ font-size:24px;
+ margin:15px 0;
+}
+
+.footer{
+ margin-top:30px;
+ font-size:11px;
+ color:#d8abc6;
+ letter-spacing:2px;
+ direction:ltr;
+}
+
+.heart{
+ position:fixed;
+ bottom:-40px;
+ pointer-events:none;
+ z-index:1;
+ animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+ to{
+  transform:translateY(-110vh) rotate(360deg);
+  opacity:0;
+ }
+}
+
+#third p{
+ font-size:15px;
 }
 </style>
 </head>
+
 <body>
 
 <div class="card">
 
+ <div class="top">A LITTLE MESSAGE FOR YOU</div>
+
  <div class="emoji">🙄</div>
+
  <h1>إنتي رخمة 😂</h1>
+
  <p>
-   آه والله رخمة رسمي ومعتمدة،
-   <br>
-   ومحتاجة كتالوج عشان الواحد يعرف يتعامل معاكي 😂
+  آه والله رخمة ومحتاجة صبر أيوب 😂
+  <br>
+  ومش عارف الواحد يستحمل الرخامة دي إزاي!
  </p>
 
- <button onclick="next()">كملي يا عم 😂</button>
+ <button id="firstBtn" onclick="nextPage()">
+  كملي يا ستي 😂
+ </button>
 
  <div id="second">
+
   <div class="line"></div>
-  <div class="emoji">🤦‍♂️</div>
-  <h1 style="font-size:27px">بس تعرفي إيه؟</h1>
+
+  <div class="emoji">😂❤️</div>
+
+  <h1>بس استني بقى...</h1>
+
   <p>
-   رغم الرخامة اللي عندك دي،
+   رغم كل الرخامة والهبل ده،
    <br>
-   إلا إنك من الناس اللي وجودها بيخلّي اليوم ألطف.
+   بس بجد وجودك لطيف،
    <br>
-   وعندك طريقة غريبة تخلي الواحد يضحك حتى وهو مش طايق نفسه 😂
+   وهزارك وضحكتك ليهم حتة تانية.
+   <br>
+   والواحد بيحب يرخم عليكي شوية 😂
   </p>
-  <button onclick="last()">لسه فيه كلام؟ 👀</button>
+
+  <button onclick="lastPage()">
+   فيه كلام تاني؟ 👀
+  </button>
+
  </div>
 
  <div id="third">
+
   <div class="line"></div>
-  <div class="emoji">❤️🌷</div>
-  <h1 style="font-size:27px">آخر الكلام بقى</h1>
+
+  <div class="emoji">💗🌷</div>
+
+  <h1>طب بجد بقى ❤️</h1>
+
   <p>
-   خليكي زي ما إنتي كده،
+   عايز أقولك إنك حد جميل،
    <br>
-   بنفس ضحكتك وهزارك ورخامتك اللذيذة.
+   وليكي معزة خاصة عندي،
    <br>
-   ومتتغيريش عشان إنتي ليكي طابع مميز،
+   وبحب أشوفك مبسوطة وبتضحكي دايمًا.
+   <br><br>
+   ربنا يفرح قلبك ويحققلك كل اللي نفسك فيه،
    <br>
-   حتى لو الطابع ده محتاج صبر طويل 😂❤️
+   وتفضلي دايمًا منورة الدنيا كده.
+   <br><br>
+   ومتتغيريش أبدًا،
+   <br>
+   حتى لو رخامتك دي ملهاش علاج 😂❤️
   </p>
-  <h2 style="color:#ce5689;margin-top:18px">
-   يا أرخم رخمة في الدنيا 😂
-  </h2>
-  <p>من آدم ❤️</p>
+
+  <h2>بس والله غالية ❤️</h2>
+
+  <p>من آدم، لأرخم واحدة 😂</p>
+
+  <div style="font-size:30px;margin-top:15px">
+   💗💕💖🌸
+  </div>
+
  </div>
 
- <div class="footer">A SPECIAL MESSAGE FOR YOU ♡</div>
+ <div class="footer">MADE WITH LOVE BY ADAM ♡</div>
+
 </div>
 
 <script>
-function next(){
+function nextPage(){
  document.getElementById("second").style.display="block";
- document.querySelector("body button").style.display="none";
+ document.getElementById("firstBtn").style.display="none";
 }
 
-function last(){
+function lastPage(){
  document.getElementById("third").style.display="block";
  document.querySelector("#second button").style.display="none";
- for(let i=0;i<25;i++){
+ hearts(40);
+}
+
+function hearts(amount=1){
+ for(let i=0;i<amount;i++){
   setTimeout(()=>{
-   let h=document.createElement("div");
-   h.className="floating";
-   h.innerHTML=["❤️","💕","🌸","😂","💗"][Math.floor(Math.random()*5)];
+   const h=document.createElement("div");
+   h.className="heart";
+   h.innerHTML=["❤️","💗","💕","💖","🌸","✨"][
+    Math.floor(Math.random()*6)
+   ];
    h.style.left=Math.random()*100+"%";
-   h.style.fontSize="25px";
-   h.style.animationDuration=(4+Math.random()*4)+"s";
+   h.style.fontSize=(18+Math.random()*25)+"px";
+   h.style.animationDuration=(4+Math.random()*5)+"s";
    document.body.appendChild(h);
-   setTimeout(()=>h.remove(),8000);
-  },i*100);
+   setTimeout(()=>h.remove(),10000);
+  },i*70);
  }
 }
+
+setInterval(()=>hearts(),650);
 </script>
+
 </body>
 </html>
