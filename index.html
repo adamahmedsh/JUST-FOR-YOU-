@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JUST FOR YOU ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Cairo',sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffc1d6,#ffdae8,#f8a9c4);
+  overflow:hidden;
+  padding:20px;
+  color:#71334c;
+}
+
+.card{
+  width:100%;
+  max-width:440px;
+  background:rgba(255,255,255,.85);
+  border:1px solid white;
+  border-radius:30px;
+  padding:35px 25px;
+  text-align:center;
+  box-shadow:0 20px 60px #9c315344;
+  position:relative;
+  z-index:2;
+  animation:appear 1s ease;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.heart{
+  font-size:75px;
+  animation:beat 1.2s infinite;
+  margin-bottom:10px;
+}
+
+@keyframes beat{
+  50%{transform:scale(1.2)}
+}
+
+h1{
+  color:#d6336c;
+  font-size:30px;
+  margin-bottom:15px;
+}
+
+p{
+  font-size:16px;
+  line-height:2.2;
+  margin-bottom:20px;
+}
+
+button{
+  font-family:inherit;
+  border:none;
+  border-radius:30px;
+  padding:13px 25px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  background:#e64980;
+  color:white;
+  margin:6px;
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 7px 20px #e6498055;
+}
+
+.secondary{
+  background:#ffe2ec;
+  color:#b32d5b;
+}
+
+#message{
+  display:none;
+  animation:appear .7s ease;
+}
+
+#result{
+  color:#d6336c;
+  margin-top:15px;
+  font-size:19px;
+}
+
+.signature{
+  margin-top:25px;
+  font-size:13px;
+  color:#bd7790;
+}
+
+.floating{
+  position:fixed;
+  bottom:-50px;
+  pointer-events:none;
+  animation:floatUp linear forwards;
+  z-index:1;
+}
+
+@keyframes floatUp{
+  to{
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="heart">💗</div>
+
+  <h1>JUST FOR YOU</h1>
+
+  <p>
+    عندي كلام صغير عايز أقولهولك...
+    <br>
+    ممكن تسمعيني دقيقة؟ 🥺
+  </p>
+
+  <button onclick="openLetter()">
+    افتحي رسالتي 💌
+  </button>
+
+  <div id="message">
+
+    <h2 style="color:#d6336c;margin:20px 0">
+      أنا آسف ❤️
+    </h2>
+
+    <p>
+      مش حابب يكون في زعل بينا،
+      <br>
+      ولو عملت حاجة ضايقتك فأنا بعتذرلك من قلبي.
+      <br>
+      يمكن مش بعرف أعبّر عن كل اللي جوايا،
+      بس يهمني إنك تكوني مبسوطة.
+      <br>
+      أتمنى نبدأ صفحة جديدة من غير زعل. 🌷
+    </p>
+
+    <h3 style="margin-bottom:15px">
+      طب سامحتيني؟ 🥹
+    </h3>
+
+    <button onclick="forgive()">
+      أيوه سامحتك ❤️
+    </button>
+
+    <button class="secondary" onclick="thinking()">
+      لسه زعلانة 🥺
+    </button>
+
+    <div id="result"></div>
+
+  </div>
+
+  <div class="signature">
+    Made with ❤️ by Adam
+  </div>
+
+</div>
+
+<script>
+
+function openLetter(){
+  document.getElementById("message").style.display="block";
+}
+
+function forgive(){
+  document.getElementById("result").innerHTML=
+  "أحلى خبر النهارده! ❤️🌸";
+  createHearts();
+}
+
+function thinking(){
+  document.getElementById("result").innerHTML=
+  "خدي وقتك، ومش هضغط عليكي. ❤️";
+}
+
+function createHearts(){
+  for(let i=0;i<25;i++){
+    setTimeout(()=>{
+      const heart=document.createElement("div");
+      heart.className="floating";
+      heart.innerHTML=["❤️","💗","💕","🌸","💖"][
+        Math.floor(Math.random()*5)
+      ];
+
+      heart.style.left=Math.random()*100+"%";
+      heart.style.fontSize=(20+Math.random()*25)+"px";
+      heart.style.animationDuration=(3+Math.random()*4)+"s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(()=>heart.remove(),7000);
+    },i*100);
+  }
+}
+
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="floating";
+  heart.innerHTML=["❤️","💕","💗","🌸"][
+    Math.floor(Math.random()*4)
+  ];
+  heart.style.left=Math.random()*100+"%";
+  heart.style.fontSize="22px";
+  heart.style.animationDuration="7s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+},700);
+
+</script>
+
+</body>
+</html>
