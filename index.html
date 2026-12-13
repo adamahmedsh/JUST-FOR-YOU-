@@ -3,237 +3,113 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JUST FOR YOU ❤️</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A DAY MADE FOR YOU 🌸</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
+*{box-sizing:border-box}
 body{
-  font-family:'Cairo',sans-serif;
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:linear-gradient(135deg,#ffc1d6,#ffdae8,#f8a9c4);
-  overflow:hidden;
-  padding:20px;
-  color:#71334c;
+ margin:0;min-height:100vh;
+ font-family:Cairo,sans-serif;
+ background:linear-gradient(135deg,#ffe0ec,#f5e5ff,#fff0dc);
+ display:flex;justify-content:center;align-items:center;
+ padding:20px;overflow-x:hidden;text-align:center;color:#75435d;
 }
-
 .card{
-  width:100%;
-  max-width:440px;
-  background:rgba(255,255,255,.85);
-  border:1px solid white;
-  border-radius:30px;
-  padding:35px 25px;
-  text-align:center;
-  box-shadow:0 20px 60px #9c315344;
-  position:relative;
-  z-index:2;
-  animation:appear 1s ease;
+ width:100%;max-width:440px;
+ background:#ffffffdb;padding:35px 24px;
+ border-radius:30px;
+ box-shadow:0 15px 60px #b46b9b30;
+ position:relative;z-index:2;
+ animation:appear 1s;
 }
-
 @keyframes appear{
-  from{opacity:0;transform:translateY(30px)}
-  to{opacity:1;transform:translateY(0)}
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
 }
-
-.heart{
-  font-size:75px;
-  animation:beat 1.2s infinite;
-  margin-bottom:10px;
-}
-
-@keyframes beat{
-  50%{transform:scale(1.2)}
-}
-
-h1{
-  color:#d6336c;
-  font-size:30px;
-  margin-bottom:15px;
-}
-
-p{
-  font-size:16px;
-  line-height:2.2;
-  margin-bottom:20px;
-}
-
+.flower{font-size:65px;animation:float 2s infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+h1{color:#c34c88;font-size:29px}
+p{line-height:2;font-size:16px}
 button{
-  font-family:inherit;
-  border:none;
-  border-radius:30px;
-  padding:13px 25px;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
-  background:#e64980;
-  color:white;
-  margin:6px;
-  transition:.3s;
+ border:0;border-radius:30px;padding:13px 24px;
+ margin:8px;background:#dc76a7;color:white;
+ font-family:inherit;font-size:15px;font-weight:bold;
+ cursor:pointer;transition:.3s;
 }
-
-button:hover{
-  transform:translateY(-3px);
-  box-shadow:0 7px 20px #e6498055;
-}
-
-.secondary{
-  background:#ffe2ec;
-  color:#b32d5b;
-}
-
-#message{
-  display:none;
-  animation:appear .7s ease;
-}
-
-#result{
-  color:#d6336c;
-  margin-top:15px;
-  font-size:19px;
-}
-
-.signature{
-  margin-top:25px;
-  font-size:13px;
-  color:#bd7790;
-}
-
+button:hover{transform:scale(1.06)}
+#surprise{display:none;animation:appear .8s}
+.small{color:#bd82a2;font-size:13px}
 .floating{
-  position:fixed;
-  bottom:-50px;
-  pointer-events:none;
-  animation:floatUp linear forwards;
-  z-index:1;
+ position:fixed;bottom:-40px;z-index:1;
+ animation:up 7s linear forwards;pointer-events:none;
 }
-
-@keyframes floatUp{
-  to{
-    transform:translateY(-110vh) rotate(360deg);
-    opacity:0;
-  }
+@keyframes up{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
 </style>
 </head>
-
 <body>
 
 <div class="card">
+ <div class="flower">🌷</div>
+ <h1>A DAY MADE FOR YOU</h1>
 
-  <div class="heart">💗</div>
+ <p>
+  فيه ناس وجودها بيضيف بهجة لليوم،
+  <br>
+  والنهارده حبيت أعملك حاجة مختلفة مخصوص ❤️
+ </p>
 
-  <h1>JUST FOR YOU</h1>
+ <button onclick="openGift()">افتحي المفاجأة 🎁</button>
 
+ <div id="surprise">
+  <div style="font-size:55px">💐</div>
+  <h2 style="color:#c34c88">رسالة صغيرة ليكي</h2>
   <p>
-    عندي كلام صغير عايز أقولهولك...
-    <br>
-    ممكن تسمعيني دقيقة؟ 🥺
+   أتمنى يومك يكون مليان ضحك وفرحة،
+   <br>
+   وتفضلي دايمًا محاطة بالحاجات الحلوة.
+   <br>
+   تستاهلي كل خير وكل حاجة جميلة 🌸
   </p>
 
-  <button onclick="openLetter()">
-    افتحي رسالتي 💌
-  </button>
+  <h2>ابتسمي بقى! 😊</h2>
+  <p>دي مجرد مفاجأة بسيطة من آدم ❤️</p>
 
-  <div id="message">
+  <button onclick="moreLove()">اضغطي هنا 💗</button>
+  <h2 id="final"></h2>
+ </div>
 
-    <h2 style="color:#d6336c;margin:20px 0">
-      أنا آسف ❤️
-    </h2>
-
-    <p>
-      مش حابب يكون في زعل بينا،
-      <br>
-      ولو عملت حاجة ضايقتك فأنا بعتذرلك من قلبي.
-      <br>
-      يمكن مش بعرف أعبّر عن كل اللي جوايا،
-      بس يهمني إنك تكوني مبسوطة.
-      <br>
-      أتمنى نبدأ صفحة جديدة من غير زعل. 🌷
-    </p>
-
-    <h3 style="margin-bottom:15px">
-      طب سامحتيني؟ 🥹
-    </h3>
-
-    <button onclick="forgive()">
-      أيوه سامحتك ❤️
-    </button>
-
-    <button class="secondary" onclick="thinking()">
-      لسه زعلانة 🥺
-    </button>
-
-    <div id="result"></div>
-
-  </div>
-
-  <div class="signature">
-    Made with ❤️ by Adam
-  </div>
-
+ <div class="small">Made with love by Adam ❤️</div>
 </div>
 
 <script>
-
-function openLetter(){
-  document.getElementById("message").style.display="block";
+function openGift(){
+ document.getElementById("surprise").style.display="block";
 }
 
-function forgive(){
-  document.getElementById("result").innerHTML=
-  "أحلى خبر النهارده! ❤️🌸";
-  createHearts();
+function moreLove(){
+ document.getElementById("final").innerHTML=
+ "أتمنى الفرحة متفارقكيش أبدًا 🌸💖";
+ for(let i=0;i<35;i++){
+  setTimeout(createFlower,i*90);
+ }
 }
 
-function thinking(){
-  document.getElementById("result").innerHTML=
-  "خدي وقتك، ومش هضغط عليكي. ❤️";
+function createFlower(){
+ const f=document.createElement("div");
+ f.className="floating";
+ f.innerHTML=["🌸","💗","🌷","✨","💕"][
+ Math.floor(Math.random()*5)];
+ f.style.left=Math.random()*100+"%";
+ f.style.fontSize=(20+Math.random()*20)+"px";
+ f.style.animationDuration=(4+Math.random()*4)+"s";
+ document.body.appendChild(f);
+ setTimeout(()=>f.remove(),8000);
 }
 
-function createHearts(){
-  for(let i=0;i<25;i++){
-    setTimeout(()=>{
-      const heart=document.createElement("div");
-      heart.className="floating";
-      heart.innerHTML=["❤️","💗","💕","🌸","💖"][
-        Math.floor(Math.random()*5)
-      ];
-
-      heart.style.left=Math.random()*100+"%";
-      heart.style.fontSize=(20+Math.random()*25)+"px";
-      heart.style.animationDuration=(3+Math.random()*4)+"s";
-
-      document.body.appendChild(heart);
-
-      setTimeout(()=>heart.remove(),7000);
-    },i*100);
-  }
-}
-
-setInterval(()=>{
-  const heart=document.createElement("div");
-  heart.className="floating";
-  heart.innerHTML=["❤️","💕","💗","🌸"][
-    Math.floor(Math.random()*4)
-  ];
-  heart.style.left=Math.random()*100+"%";
-  heart.style.fontSize="22px";
-  heart.style.animationDuration="7s";
-  document.body.appendChild(heart);
-  setTimeout(()=>heart.remove(),7000);
-},700);
-
+setInterval(createFlower,800);
 </script>
-
 </body>
 </html>
