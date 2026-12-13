@@ -3,210 +3,133 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Just For You ✨</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إنتي رخمة 😂❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 body{
  min-height:100vh;
- font-family:Cairo,sans-serif;
- background:linear-gradient(145deg,#f9e9e9,#f8f0e8,#eadde8);
- display:flex;
- justify-content:center;
- align-items:center;
+ display:flex;align-items:center;justify-content:center;
  padding:20px;
- overflow:hidden;
- color:#5e4653;
-}
-
-.bg{
- position:fixed;
- inset:0;
- pointer-events:none;
+ font-family:Cairo,sans-serif;
+ background:linear-gradient(135deg,#ffe0e9,#f8c9dc,#e8d9f7);
+ color:#653c55;
  overflow:hidden;
 }
-
-.star{
- position:absolute;
- color:#fff;
- animation:twinkle 3s infinite alternate;
-}
-
-@keyframes twinkle{
- from{opacity:.2;transform:scale(.7)}
- to{opacity:1;transform:scale(1.2)}
-}
-
 .card{
- position:relative;
- z-index:2;
- width:100%;
- max-width:450px;
- padding:45px 27px;
- border-radius:28px;
+ width:100%;max-width:440px;
+ padding:38px 25px;
  text-align:center;
- background:#ffffffb8;
- border:1px solid #ffffff;
- box-shadow:0 25px 80px #77536b20;
- backdrop-filter:blur(15px);
- animation:show 1s ease;
+ background:#ffffffdf;
+ border:1px solid white;
+ border-radius:28px;
+ box-shadow:0 20px 60px #8b456a25;
+ position:relative;z-index:2;
+ animation:show .8s ease;
 }
-
 @keyframes show{
  from{opacity:0;transform:translateY(25px)}
  to{opacity:1;transform:translateY(0)}
 }
-
-.top{
- font-size:12px;
- letter-spacing:4px;
- color:#ae829b;
- margin-bottom:25px;
- direction:ltr;
-}
-
-.flower{
- font-size:65px;
- margin-bottom:15px;
- animation:float 3s infinite ease-in-out;
-}
-
-@keyframes float{
- 50%{transform:translateY(-9px)}
-}
-
-h1{
- font-size:34px;
- font-weight:700;
- color:#a66b8c;
- margin-bottom:15px;
- direction:ltr;
-}
-
-.line{
- width:55px;
- height:2px;
- background:#d9a9c2;
- margin:20px auto;
-}
-
-p{
- font-size:15px;
- line-height:2.3;
- color:#806c78;
-}
-
+.emoji{font-size:65px;margin-bottom:15px}
+h1{font-size:35px;color:#ce5689;margin-bottom:12px}
+p{font-size:16px;line-height:2.2}
 button{
- margin-top:27px;
- padding:13px 30px;
- border:1px solid #d6a6bd;
- background:#fff9fc;
- color:#a66b8c;
- border-radius:30px;
  font-family:inherit;
- font-size:14px;
- cursor:pointer;
+ border:0;border-radius:30px;
+ padding:13px 25px;
+ margin-top:23px;
+ background:#d65e94;color:white;
+ font-size:15px;cursor:pointer;
  transition:.3s;
 }
-
-button:hover{
- background:#a66b8c;
- color:white;
- transform:translateY(-3px);
+button:hover{transform:scale(1.06);background:#b74779}
+#second,#third{display:none;animation:show .7s ease}
+.line{height:1px;background:#efd2df;margin:22px 0}
+.footer{margin-top:28px;font-size:12px;color:#b28ba2}
+.floating{
+ position:fixed;bottom:-40px;
+ animation:up 6s linear forwards;
+ pointer-events:none;
 }
-
-#gift{
- display:none;
- margin-top:25px;
- animation:show .8s ease;
-}
-
-#gift h2{
- color:#a66b8c;
- font-size:22px;
- margin-bottom:12px;
-}
-
-.footer{
- margin-top:35px;
- font-size:11px;
- color:#b99baa;
- letter-spacing:2px;
- direction:ltr;
-}
-
-#gift .rose{
- font-size:45px;
- margin-bottom:12px;
+@keyframes up{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
 </style>
 </head>
-
 <body>
-
-<div class="bg" id="stars"></div>
 
 <div class="card">
 
- <div class="top">A LITTLE SOMETHING FOR YOU</div>
-
- <div class="flower">🌷</div>
-
- <h1>JUST FOR YOU</h1>
-
- <div class="line"></div>
-
+ <div class="emoji">🙄</div>
+ <h1>إنتي رخمة 😂</h1>
  <p>
-   مش كل الحاجات الحلوة محتاجة مناسبة،
+   آه والله رخمة رسمي ومعتمدة،
    <br>
-   ساعات مجرد فكرة صغيرة بتكون كفاية
-   <br>
-   عشان ترسم ابتسامة على وش حد.
+   ومحتاجة كتالوج عشان الواحد يعرف يتعامل معاكي 😂
  </p>
 
- <button onclick="openGift()">
-   اكتشفي المفاجأة ✨
- </button>
+ <button onclick="next()">كملي يا عم 😂</button>
 
- <div id="gift">
-   <div class="rose">💐</div>
-   <h2>A LITTLE REMINDER</h2>
-   <p>
-     أتمنى أيامك كلها تكون جميلة،
-     <br>
-     مليانة ضحك ونجاح وحاجات بتحبيها.
-     <br>
-     وتفضلي دايمًا بنفس روحك الحلوة. 🤍
-   </p>
-   <p style="margin-top:15px">With appreciation ✨</p>
+ <div id="second">
+  <div class="line"></div>
+  <div class="emoji">🤦‍♂️</div>
+  <h1 style="font-size:27px">بس تعرفي إيه؟</h1>
+  <p>
+   رغم الرخامة اللي عندك دي،
+   <br>
+   إلا إنك من الناس اللي وجودها بيخلّي اليوم ألطف.
+   <br>
+   وعندك طريقة غريبة تخلي الواحد يضحك حتى وهو مش طايق نفسه 😂
+  </p>
+  <button onclick="last()">لسه فيه كلام؟ 👀</button>
  </div>
 
- <div class="footer">MADE BY ADAM ♡</div>
+ <div id="third">
+  <div class="line"></div>
+  <div class="emoji">❤️🌷</div>
+  <h1 style="font-size:27px">آخر الكلام بقى</h1>
+  <p>
+   خليكي زي ما إنتي كده،
+   <br>
+   بنفس ضحكتك وهزارك ورخامتك اللذيذة.
+   <br>
+   ومتتغيريش عشان إنتي ليكي طابع مميز،
+   <br>
+   حتى لو الطابع ده محتاج صبر طويل 😂❤️
+  </p>
+  <h2 style="color:#ce5689;margin-top:18px">
+   يا أرخم رخمة في الدنيا 😂
+  </h2>
+  <p>من آدم ❤️</p>
+ </div>
 
+ <div class="footer">A SPECIAL MESSAGE FOR YOU ♡</div>
 </div>
 
 <script>
-const stars=document.getElementById("stars");
-
-for(let i=0;i<35;i++){
- const s=document.createElement("span");
- s.className="star";
- s.innerHTML="✦";
- s.style.left=Math.random()*100+"%";
- s.style.top=Math.random()*100+"%";
- s.style.fontSize=(8+Math.random()*12)+"px";
- s.style.animationDelay=Math.random()*3+"s";
- stars.appendChild(s);
+function next(){
+ document.getElementById("second").style.display="block";
+ document.querySelector("body button").style.display="none";
 }
 
-function openGift(){
- document.getElementById("gift").style.display="block";
- document.querySelector("button").style.display="none";
+function last(){
+ document.getElementById("third").style.display="block";
+ document.querySelector("#second button").style.display="none";
+ for(let i=0;i<25;i++){
+  setTimeout(()=>{
+   let h=document.createElement("div");
+   h.className="floating";
+   h.innerHTML=["❤️","💕","🌸","😂","💗"][Math.floor(Math.random()*5)];
+   h.style.left=Math.random()*100+"%";
+   h.style.fontSize="25px";
+   h.style.animationDuration=(4+Math.random()*4)+"s";
+   document.body.appendChild(h);
+   setTimeout(()=>h.remove(),8000);
+  },i*100);
+ }
 }
 </script>
-
 </body>
 </html>
