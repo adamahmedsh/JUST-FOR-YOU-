@@ -5,91 +5,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>إنتي رخمة 😂❤️</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
- font-family:'Cairo',sans-serif;
+ font-family:Cairo,sans-serif;
  min-height:100vh;
- background:linear-gradient(135deg,#190d25,#47213e,#8d426b);
- display:flex;
- align-items:center;
- justify-content:center;
- padding:20px;
- overflow:hidden;
+ background:linear-gradient(145deg,#190d25,#47213e,#8d426b);
  color:white;
+ overflow-x:hidden;
+ overflow-y:auto;
+ padding:25px 14px 45px;
 }
 
-body::before{
- content:"";
+.bg{
  position:fixed;
- width:350px;height:350px;
- background:#ff6da6;
- filter:blur(130px);
- opacity:.25;
- top:-100px;right:-100px;
-}
-
-body::after{
- content:"";
- position:fixed;
- width:350px;height:350px;
- background:#a78bfa;
- filter:blur(130px);
- opacity:.25;
- bottom:-100px;left:-100px;
+ inset:0;
+ pointer-events:none;
+ overflow:hidden;
+ z-index:0;
 }
 
 .card{
  position:relative;
  z-index:2;
  width:100%;
- max-width:450px;
- padding:35px 25px;
+ max-width:440px;
+ margin:15px auto;
+ padding:30px 20px;
  text-align:center;
  border:1px solid #ffffff35;
- border-radius:30px;
+ border-radius:28px;
  background:#ffffff12;
- backdrop-filter:blur(20px);
+ backdrop-filter:blur(15px);
  box-shadow:0 20px 70px #0005;
- animation:appear 1s ease;
-}
-
-@keyframes appear{
- from{opacity:0;transform:translateY(30px)}
- to{opacity:1;transform:translateY(0)}
 }
 
 .top{
  color:#ffc1dd;
- letter-spacing:4px;
+ letter-spacing:3px;
  font-size:11px;
  direction:ltr;
  margin-bottom:25px;
 }
 
 .emoji{
- font-size:65px;
+ font-size:58px;
  margin-bottom:15px;
- animation:bounce 2s infinite;
-}
-
-@keyframes bounce{
- 50%{transform:translateY(-10px)}
 }
 
 h1{
- font-size:32px;
+ font-size:29px;
  color:#ffacd0;
  margin-bottom:15px;
 }
 
 p{
  font-size:15px;
- line-height:2.3;
+ line-height:2.2;
  color:#f8e8f1;
 }
 
@@ -97,26 +72,21 @@ button{
  font-family:inherit;
  border:1px solid #ffffff50;
  border-radius:30px;
- padding:13px 27px;
- margin-top:25px;
+ padding:13px 25px;
+ margin-top:24px;
  color:white;
- font-size:15px;
+ font-size:14px;
  font-weight:bold;
  background:linear-gradient(135deg,#ed75aa,#a95dba);
  cursor:pointer;
- box-shadow:0 5px 25px #ed75aa40;
- transition:.3s;
 }
 
-button:hover{
- transform:scale(1.06);
- box-shadow:0 8px 30px #ed75aa80;
-}
+button:active{transform:scale(.96)}
 
 .line{
  height:1px;
  background:linear-gradient(90deg,transparent,#ffb3d6,transparent);
- margin:25px 0;
+ margin:24px 0;
 }
 
 #second,#third{
@@ -124,26 +94,17 @@ button:hover{
  animation:appear .8s ease;
 }
 
-#third h2{
- color:#ffacd0;
- font-size:24px;
- margin:15px 0;
-}
-
-.footer{
- margin-top:30px;
- font-size:11px;
- color:#d8abc6;
- letter-spacing:2px;
- direction:ltr;
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
 .heart{
  position:fixed;
  bottom:-40px;
  pointer-events:none;
- z-index:1;
  animation:floatUp linear forwards;
+ z-index:1;
 }
 
 @keyframes floatUp{
@@ -153,91 +114,116 @@ button:hover{
  }
 }
 
-#third p{
- font-size:15px;
+.footer{
+ margin-top:28px;
+ font-size:11px;
+ color:#d8abc6;
+ letter-spacing:2px;
+ direction:ltr;
+}
+
+.final-title{
+ font-size:25px;
+ color:#ffacd0;
+ margin:15px 0;
+}
+
+@media(max-width:380px){
+ .card{padding:25px 16px}
+ h1{font-size:26px}
+ p{font-size:14px}
 }
 </style>
 </head>
 
 <body>
 
+<div class="bg"></div>
+
 <div class="card">
 
- <div class="top">A LITTLE MESSAGE FOR YOU</div>
+<div class="top">A LITTLE MESSAGE FOR YOU</div>
 
- <div class="emoji">🙄</div>
+<div class="emoji">🙄</div>
+<h1>إنتي رخمة 😂</h1>
 
- <h1>إنتي رخمة 😂</h1>
+<p>
+آه والله رخمة ومحتاجة صبر أيوب 😂
+<br>
+ومش عارف الواحد يستحمل الرخامة دي إزاي!
+</p>
 
- <p>
-  آه والله رخمة ومحتاجة صبر أيوب 😂
-  <br>
-  ومش عارف الواحد يستحمل الرخامة دي إزاي!
- </p>
+<button id="firstBtn" onclick="nextPage()">
+كملي يا ستي 😂
+</button>
 
- <button id="firstBtn" onclick="nextPage()">
-  كملي يا ستي 😂
- </button>
+<div id="second">
 
- <div id="second">
+<div class="line"></div>
+<div class="emoji">😂❤️</div>
 
-  <div class="line"></div>
+<h1>بس استني بقى...</h1>
 
-  <div class="emoji">😂❤️</div>
+<p>
+رغم كل الرخامة والهبل ده،
+<br>
+بس بجد وجودك لطيف،
+<br>
+وهزارك وضحكتك ليهم حتة تانية.
+<br>
+والواحد بيحب يرخم عليكي شوية 😂
+</p>
 
-  <h1>بس استني بقى...</h1>
+<button onclick="lastPage()">
+لسه فيه كلام تاني؟ 👀
+</button>
 
-  <p>
-   رغم كل الرخامة والهبل ده،
-   <br>
-   بس بجد وجودك لطيف،
-   <br>
-   وهزارك وضحكتك ليهم حتة تانية.
-   <br>
-   والواحد بيحب يرخم عليكي شوية 😂
-  </p>
+</div>
 
-  <button onclick="lastPage()">
-   فيه كلام تاني؟ 👀
-  </button>
+<div id="third">
 
- </div>
+<div class="line"></div>
+<div class="emoji">💗🌷</div>
 
- <div id="third">
+<h1>طب بجد بقى ❤️</h1>
 
-  <div class="line"></div>
+<p>
+بعيدًا عن الهزار والرخامة،
+<br>
+إنتي حد جميل بجد وليكي معزة خاصة عندي.
+<br>
+وبحب أشوفك مبسوطة وضحكتك منورة الدنيا.
+<br><br>
 
-  <div class="emoji">💗🌷</div>
+ربنا يفرح قلبك دايمًا،
+ويحققلك كل اللي نفسك فيه،
+وتفضلي كده زي ما إنتي، بروحك الحلوة وضحكتك الجميلة.
+<br><br>
 
-  <h1>طب بجد بقى ❤️</h1>
+وعايزك تعرفي إنك من الناس اللي وجودها بيفرق،
+وإن مهما هزرت معاكي ورخمت عليكي،
+فأنا بجد بتمنالك كل حاجة حلوة في الدنيا.
+</p>
 
-  <p>
-   عايز أقولك إنك حد جميل،
-   <br>
-   وليكي معزة خاصة عندي،
-   <br>
-   وبحب أشوفك مبسوطة وبتضحكي دايمًا.
-   <br><br>
-   ربنا يفرح قلبك ويحققلك كل اللي نفسك فيه،
-   <br>
-   وتفضلي دايمًا منورة الدنيا كده.
-   <br><br>
-   ومتتغيريش أبدًا،
-   <br>
-   حتى لو رخامتك دي ملهاش علاج 😂❤️
-  </p>
+<div class="line"></div>
 
-  <h2>بس والله غالية ❤️</h2>
+<div class="final-title">
+بس والله غالية ❤️
+</div>
 
-  <p>من آدم، لأرخم واحدة 😂</p>
+<p>
+خليكي دايمًا مبسوطة يا أرخم واحدة 😂
+<br>
+ومن آدم ❤️
+</p>
 
-  <div style="font-size:30px;margin-top:15px">
-   💗💕💖🌸
-  </div>
+<div class="emoji" style="margin-top:20px">
+💗💕🌸💖
+</div>
 
- </div>
+</div>
 
- <div class="footer">MADE WITH LOVE BY ADAM ♡</div>
+<div class="footer">MADE WITH LOVE BY ADAM ♡</div>
 
 </div>
 
@@ -245,12 +231,25 @@ button:hover{
 function nextPage(){
  document.getElementById("second").style.display="block";
  document.getElementById("firstBtn").style.display="none";
+
+ setTimeout(()=>{
+  document.getElementById("second").scrollIntoView({
+   behavior:"smooth",block:"center"
+  });
+ },100);
 }
 
 function lastPage(){
  document.getElementById("third").style.display="block";
  document.querySelector("#second button").style.display="none";
- hearts(40);
+
+ hearts(45);
+
+ setTimeout(()=>{
+  document.getElementById("third").scrollIntoView({
+   behavior:"smooth",block:"start"
+  });
+ },150);
 }
 
 function hearts(amount=1){
@@ -270,7 +269,7 @@ function hearts(amount=1){
  }
 }
 
-setInterval(()=>hearts(),650);
+setInterval(()=>hearts(),900);
 </script>
 
 </body>
